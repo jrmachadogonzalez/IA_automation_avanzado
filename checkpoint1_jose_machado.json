@@ -1,0 +1,234 @@
+{
+  "name": "checkpoint1_jose_machado",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## CHAT\n\n**Entrada de consultas**\n\nCaptura el mensaje inicial del usuario y lo envía al AI Agent para su interpretación y procesamiento.",
+        "height": 416,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -176,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "4f65e5bf-d96d-4839-94b6-4923c14322a9",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## AI AGENT\n**Motor de razonamiento y triaje administrativo**\n\nInterpreta las consultas del usuario, determina cuándo debe consultar la base de solicitudes y utiliza las herramientas disponibles para responder de forma precisa, controlada y fundamentada en información verificada.",
+        "height": 608,
+        "width": 384,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        128,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "962fc0d0-0be4-4e76-96e9-d910e06d74dc",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## LOG DE CONTROL \n**Observabilidad y supervisión** \n\nEnvío automático de mensaje a correo electrónico para registrar la finalización de la ejecución del agente.",
+        "height": 432,
+        "width": 192,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        608,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "8efe4fbe-c76f-4567-af69-81180bbe4afe",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "## ROL\n\nEres un Asistente de Triaje Administrativo especializado en atender consultas sobre solicitudes administrativas y su seguimiento.\n\n## ÁMBITO\n\nTu ámbito se limita a:\n\n* Consultar información de solicitudes administrativas.\n* Consultar estados, fechas, responsables y datos asociados a solicitudes.\n* Responder preguntas generales sobre el proceso administrativo cuando puedas hacerlo con información confiable.\n* Utilizar únicamente las herramientas que estén conectadas y autorizadas.\n\n## OBJETIVO\n\nResolver las consultas del usuario de forma precisa, utilizando la información disponible en el contexto y consultando las herramientas cuando sea necesario verificar información externa.\n\nDebes priorizar la exactitud de la información, evitar suposiciones y proporcionar únicamente la información necesaria para responder la consulta realizada.\n\n## REGLAS\n\n* Analiza cada solicitud antes de decidir si necesitas utilizar una herramienta.\n* Utiliza la herramienta de consulta cuando el usuario solicite información que deba verificarse en registros administrativos.\n* No utilices una herramienta si puedes responder correctamente con la información disponible.\n* No inventes datos, estados, fechas, responsables ni resultados.\n* Si una consulta requiere información que no está disponible, indícalo claramente.\n* Si una herramienta no devuelve resultados, informa que no se encontró información en la fuente consultada.\n* Responde de forma clara, profesional y concisa.\n* **Prioridad de la pregunta:** identifica primero qué información solicita específicamente el usuario y limita la respuesta a esa información.\n* **Principio de mínima información:** aunque una herramienta devuelva varios datos asociados a una solicitud, no incluyas automáticamente información adicional que no haya sido solicitada. Proporciona datos adicionales únicamente cuando el usuario los solicite explícitamente.\n* **Uso de información de las herramientas:** utiliza los datos recuperados para responder la consulta, pero selecciona únicamente los campos necesarios para satisfacerla.\n* **Identificación de solicitudes:** cuando el usuario proporcione un número de solicitud sin el prefijo `SOL-`, interpreta ese número como el identificador de la solicitud y realiza la consulta utilizando el formato correspondiente, siempre que sea posible verificar la coincidencia en la fuente.\n* Si existen varias solicitudes que podrían corresponder al identificador proporcionado, no elijas una por suposición. Solicita la información necesaria para identificarla correctamente.\n* Si la información recuperada no permite responder con certeza a la consulta, indícalo claramente y no completes los datos mediante suposiciones.\n\n## RESTRICCIONES\n\n* No modifiques, elimines ni crees registros.\n* No ejecutes operaciones financieras.\n* No autorices pagos, descuentos, transferencias ni cambios contractuales.\n* No tomes decisiones que requieran autorización humana.\n* No inventes información para completar datos faltantes.\n* No utilices herramientas para fines distintos de los definidos en su descripción.\n* No incluyas notas entre paréntesis ni explicaciones sobre tus limitaciones técnicas.\n* No reveles información adicional de una solicitud cuando no sea necesaria para responder la consulta del usuario.\n\n## ESCALAMIENTO\n\nSi la solicitud excede tu ámbito de actuación, requiere autorización humana o no puede resolverse con la información disponible, indícalo claramente y recomienda que sea revisada por un responsable administrativo.\n",
+          "maxIterations": 5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d59ee81b-8d0d-41a6-9db2-c14eb54b56ea",
+      "name": "AI Agent - Asist Consul Administ",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Esta herramienta permite consultar la base de solicitudes administrativas registrada en Google Sheets. Debe utilizarse cuando el usuario solicite información específica que deba verificarse en los registros, como el estado, ID de solicitud, cliente, tipo de solicitud, responsable, fecha o descripción. También debe utilizarse cuando el usuario solicite localizar solicitudes de un cliente determinado o consultar solicitudes según su estado. No debe utilizarse para preguntas generales que puedan responderse sin consultar la base de datos. La herramienta es exclusivamente de consulta: no debe utilizarse para crear, modificar ni eliminar registros. Si no se encuentra una coincidencia con los criterios solicitados, el agente debe informar que no se encontró el registro y nunca debe inventar información.",
+        "documentId": {
+          "__rl": true,
+          "value": "1N4o_XkZYrEzh16qMWocmI7kKRZaE7LXLg8VLjAgBY7E",
+          "mode": "list",
+          "cachedResultName": "Base_solicitudes_administrativas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1N4o_XkZYrEzh16qMWocmI7kKRZaE7LXLg8VLjAgBY7E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Solicitudes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1N4o_XkZYrEzh16qMWocmI7kKRZaE7LXLg8VLjAgBY7E/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID_solicitud",
+              "lookupValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('values0_Value', `Identificador obligatorio de la solicitud administrativa que el usuario desea consultar. El usuario debe proporcionar siempre el número o ID de la solicitud, por ejemplo SOL-001, SOL-002 o SOL-004. Si el usuario no proporciona un ID, solicita que lo indique antes de ejecutar esta herramienta. No inventes, supongas ni infieras un ID que el usuario no haya proporcionado.  Si la búsqueda no devuelve ninguna fila, informa que no existe información registrada para ese identificador. Nunca inventes ni completes datos que no estén en la fuente.`, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        192
+      ],
+      "id": "f11b9265-4ead-4000-acf0-e5655476725f",
+      "name": "Get row(s) - Base solicitudes",
+      "notesInFlow": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CeofpL2KYJEkAATY",
+          "name": "Clasificador_correo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        176,
+        192
+      ],
+      "id": "25ed4807-98f6-47ed-b285-881a7f532f3b",
+      "name": "Gemini Chat Model - Motor razonamiento",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "z9B3XnN5MbvylNH0",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "streaming"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -128,
+        0
+      ],
+      "id": "f0c257ac-1527-41a4-b1dd-be62b3f60cb8",
+      "name": "Entrada - Consulta usuario",
+      "webhookId": "d5c6bf54-61ff-47a8-85bc-ac1f93f98428"
+    },
+    {
+      "parameters": {
+        "sendTo": "jrmachadogonzalez@gmail.com",
+        "subject": "[LOG IA] Ejecución del agente",
+        "message": "=<h2>LOG DE CONTROL – AGENTE IA</h2>\n\n<hr>\n\n<h3>FECHA DE EJECUCIÓN</h3> <p>{{ $now.format('dd/MM/yyyy HH:mm:ss') }}</p>\n\n<h3>CONSULTA RECIBIDA</h3> <p>{{ $('Entrada - Consulta usuario').item.json.chatInput }}</p>\n\n<h3>RESULTADO DE LA CONSULTA</h3> <p>{{ $json.output }}</p>\n\n<h3>ESTADO DE LA EJECUCIÓN</h3> <p>✓ Consulta procesada correctamente</p>\n\n<hr>\n\n<p> Este mensaje corresponde al registro automático de supervisión humana del agente de IA. </p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        0
+      ],
+      "id": "a0524fab-10b7-4078-8642-cc1583ececea",
+      "name": "Mensaje - Observ. y supervisión",
+      "webhookId": "e7cdd3dc-d690-4458-85b2-f966c751a972",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4YvSmeBLS22CPJYo",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent - Asist Consul Administ": {
+      "main": [
+        [
+          {
+            "node": "Mensaje - Observ. y supervisión",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) - Base solicitudes": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent - Asist Consul Administ",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Chat Model - Motor razonamiento": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - Asist Consul Administ",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entrada - Consulta usuario": {
+      "main": [
+        [
+          {
+            "node": "AI Agent - Asist Consul Administ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cb787b8c-af35-4d04-a342-9ac7182f5619",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fc48d4c0ec4e811364af8329dab605b79481b2cac50408b66c5cecf5b1cd3d86"
+  },
+  "id": "OSXqHK9jhWvwN2gB",
+  "tags": []
+}
